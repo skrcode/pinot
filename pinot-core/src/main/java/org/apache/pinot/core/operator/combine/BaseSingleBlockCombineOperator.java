@@ -84,7 +84,6 @@ public abstract class BaseSingleBlockCombineOperator<T extends BaseResultsBlock>
   /// This method runs on the calling (main) thread, which InstanceResponseOperator already measures via its own
   /// ThreadResourceSnapshot as mainThreadCpuTimeNs. Double-counting the same thread's CPU time would cause
   /// calSystemActivitiesCpuTimeNs to produce a negative value (clamped to 0), breaking resource usage stats.
-  @SuppressWarnings("unchecked")
   private BaseResultsBlock getNextBlockSingleThread() {
     T mergedBlock = null;
     long endTimeMs = _queryContext.getEndTimeMs();
